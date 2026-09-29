@@ -3,7 +3,16 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 
 import { API_BASE_URL } from '../api/api.config';
-import { LoginRequest, TokenRead, UserCreate, UserRead } from './auth.models';
+
+import {
+  LoginRequest,
+  TokenRead,
+  UserCreate,
+  UserPasswordUpdate,
+  UserRead,
+  UserUpdate,
+} from './auth.models';
+
 import { SessionService } from './session';
 
 @Injectable({ providedIn: 'root' })
@@ -25,4 +34,13 @@ export class AuthService {
   getCurrentUser(): Observable<UserRead> {
     return this.http.get<UserRead>(`${this.apiBaseUrl}/auth/me`);
   }
+
+  updateCurrentUser(data: UserUpdate): Observable<UserRead> {
+    return this.http.patch<UserRead>(`${this.apiBaseUrl}/users/me`, data);
+  }
+
+  updatePassword(data: UserPasswordUpdate): Observable<void> {
+    return this.http.patch<void>(`${this.apiBaseUrl}/users/me/password`, data);
+  }
+
 }

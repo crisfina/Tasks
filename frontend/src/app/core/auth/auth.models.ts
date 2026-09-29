@@ -31,3 +31,15 @@ export interface UserRead {
   created_at: string;
   updated_at: string;
 }
+
+export interface UserUpdate {
+  username?: string;
+  email?: string;
+  color?: string | null;
+  avatar_url?: string | null;
+}
+
+export interface UserPasswordUpdate {
+  current_password: string;
+  new_password: string;
+}

@@ -60,5 +60,13 @@ export const routes: Routes = [
     component: TaskOccurrenceEdit,
     canActivate: [authGuard],
   },
+
+  {
+    path: 'cuenta',
+    loadComponent: () =>
+      import('./features/account/account/account').then(module => module.Account),
+    canActivate: [authGuard],
+  },
+  
   { path: '**', redirectTo: '' },
 ];

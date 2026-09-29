@@ -1,5 +1,3 @@
-/* Estilos temporales globales. Se sustituirán por los temas definitivos. */
-
 :root {
   --page-background: #f4f6f8;
   --surface: #ffffff;
@@ -13,30 +11,33 @@
   --error: #5f0e0e;
   --success: #1c9b77;
   --shadow: 0 10px 30px rgb(0 0 0 / 10%);
+  --button-primary-background: var(--primary);
+  --button-primary-hover: var(--primary-hover);
+  --button-primary-text: #ffffff;
+  --button-secondary-background: var(--secondary);
+  --button-secondary-hover: #d8e3ff;
+  --button-secondary-text: var(--primary);
+  --button-danger-border: #a32d2d;
+  --button-danger-text: #a32d2d;
 
   font-family: Arial, Helvetica, sans-serif;
   color: var(--text);
   background: var(--page-background);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   min-width: 320px;
   margin: 0;
   background: var(--page-background);
+  color: var(--text);
 }
 
 button,
 input,
 textarea,
-select {
-  font: inherit;
-}
-
-/* Elementos de formulario compartidos */
+select { font: inherit; }
 
 input,
 textarea,
@@ -49,9 +50,7 @@ select {
   color: var(--text);
 }
 
-textarea {
-  resize: vertical;
-}
+textarea { resize: vertical; }
 
 input:focus,
 textarea:focus,
@@ -59,6 +58,42 @@ select:focus {
   border-color: var(--primary);
   outline: 2px solid rgb(37 99 235 / 20%);
   outline-offset: 1px;
+}
+
+button.primary-button,
+button.secondary-button,
+button.danger-button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.primary-button {
+  border: 1px solid var(--button-primary-background);
+  background: var(--button-primary-background);
+  color: var(--button-primary-text);
+}
+
+button.primary-button:hover { background: var(--button-primary-hover); }
+
+button.secondary-button {
+  border: 1px solid var(--button-secondary-background);
+  background: var(--button-secondary-background);
+  color: var(--button-secondary-text);
+}
+
+button.secondary-button:hover { background: var(--button-secondary-hover); }
+
+button.danger-button {
+  border: 1px solid var(--button-danger-border);
+  background: transparent;
+  color: var(--button-danger-text);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .field-error,
@@ -71,17 +106,6 @@ select:focus {
   margin: 0;
   color: var(--success);
 }
-
-.secondary-button {
-  background: var(--secondary) !important;
-  color: var(--primary) !important;
-}
-
-.secondary-button:hover {
-  background: #d8e3ff !important;
-}
-
-/* Login, registro y formularios de tareas */
 
 .login-page,
 .register-page,
@@ -104,15 +128,11 @@ select:focus {
 }
 
 .login-card,
-.register-card {
-  width: min(100%, 420px);
-}
+.register-card { width: min(100%, 420px); }
 
 .login-card h1,
 .register-card h1,
-.task-create-card h1 {
-  margin: 0 0 8px;
-}
+.task-create-card h1 { margin: 0 0 8px; }
 
 .login-card form,
 .register-card form,
@@ -130,8 +150,8 @@ select:focus {
   padding: 10px 16px;
   border: 0;
   border-radius: 6px;
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--button-primary-background);
+  color: var(--button-primary-text);
   cursor: pointer;
 }
 
@@ -140,17 +160,8 @@ select:focus {
 .task-create-card button:hover,
 .home-page .empty-state > button:hover,
 .home-page .card-actions button:hover {
-  background: var(--primary-hover);
+  background: var(--button-primary-hover);
 }
-
-.login-card button:disabled,
-.register-card button:disabled,
-.task-create-card button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-/* Crear y completar tarea */
 
 .form-introduction {
   margin: 0;
@@ -181,8 +192,6 @@ select:focus {
   margin-top: 14px;
 }
 
-/* Inicio */
-
 .home-page {
   width: min(100% - 2rem, 1100px);
   min-height: 100dvh;
@@ -199,7 +208,10 @@ select:focus {
 }
 
 .home-logo {
+  border: 0;
+  background: transparent;
   color: var(--text);
+  cursor: pointer;
   font-size: 1.25rem;
   font-weight: 800;
   text-decoration: none;
@@ -227,9 +239,7 @@ select:focus {
 }
 
 .main-nav button:hover,
-.menu-button:hover {
-  background: var(--secondary);
-}
+.menu-button:hover { background: var(--secondary); }
 
 .menu-button {
   display: none;
@@ -238,11 +248,17 @@ select:focus {
 
 .welcome-section,
 .today-section,
-.home-card {
+.home-card,
+.category-filter-section {
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+
+.today-section{
+  height: 40rem;
+  overflow: scroll;
 }
 
 .welcome-section {
@@ -253,9 +269,7 @@ select:focus {
 .welcome-section h1,
 .section-heading h2,
 .home-card h2,
-.empty-state h3 {
-  margin: 0;
-}
+.empty-state h3 { margin: 0; }
 
 .welcome-section > p:last-child,
 .home-card > p:not(.eyebrow),
@@ -305,86 +319,6 @@ select:focus {
   text-align: center;
 }
 
-/* Tarjetas de tareas */
-
-.today-task-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.today-task {
-  display: flex;
-  flex-direction: column;
-  min-height: 190px;
-  aspect-ratio: 1;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 0.9rem;
-  background: var(--surface);
-  box-shadow: 0 5px 16px rgb(0 0 0 / 6%);
-}
-
-.today-task h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.today-task p {
-  margin: 0.45rem 0 0;
-  color: var(--muted-text);
-  line-height: 1.4;
-}
-
-.today-task-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-}
-
-.task-status {
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  background: var(--secondary);
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.task-card-header{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.today-task-actions button {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--primary);
-  color: transparent;
-  cursor: pointer;
-}
-
-.today-task-actions button::after {
-  content: "✓";
-  color: #ffffff;
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
-.today-task-actions button:hover {
-  background: var(--success);
-  transform: scale(1.06);
-}
-
 .home-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -399,14 +333,23 @@ select:focus {
   padding: 1.5rem;
 }
 
+.home-card form {
+  display: grid;
+  width: 100%;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.home-card form label { font-weight: 700; }
+
 .home-card .card-link {
   margin-top: auto;
   padding: 1.5rem 0 0;
 }
 
-.home-card--admin {
-  border-color: #b9c8ff;
-}
+.home-card--admin { border-color: #b9c8ff; }
+
+.home-card--danger { border-color: #d9b2b2; }
 
 .card-actions {
   display: flex;
@@ -416,56 +359,62 @@ select:focus {
   padding-top: 1.5rem;
 }
 
-@media (max-width: 800px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-  }
+.today-task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-@media (max-width: 600px) {
-  .home-page {
-    width: min(100% - 1.25rem, 1100px);
-    padding-top: 0.5rem;
-  }
+.today-task {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  min-height: 190px;
+  aspect-ratio: 1;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: 0 5px 16px rgb(0 0 0 / 6%);
+}
 
-  .main-nav {
-    display: none;
-  }
+.today-task > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
-  .menu-button {
-    display: block;
-  }
+.today-task h3 {
+  margin: 0;
+  font-size: 1rem;
+}
 
-  .welcome-section,
-  .today-section,
-  .home-card,
-  .task-create-card {
-    padding: 1.25rem;
-  }
+.today-task p {
+  margin: 0.45rem 0 0;
+  color: var(--muted-text);
+  line-height: 1.4;
+}
 
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+}
 
+.description {
+  max-height: 4.5rem;
+  padding-right: 0.25rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
 
-  .form-actions {
-    flex-direction: column-reverse;
-  }
-
-  .form-actions button {
-    width: 100%;
-  }
-
-  .today-task-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .today-task {
-    min-height: 160px;
-    padding: 1rem;
-    max-height: fit-content;
-  }
+.today-task-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  gap: 0.75rem;
 }
 
 .task-card-buttons {
@@ -474,52 +423,48 @@ select:focus {
   gap: 0.5rem;
 }
 
-.today-task-actions .task-complete-button {
+.task-status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.today-task-actions button {
   display: grid;
   width: 42px;
   height: 42px;
   place-items: center;
   padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: var(--primary);
   color: #ffffff;
+  cursor: pointer;
   font-size: 1.35rem;
   font-weight: 800;
 }
 
-.today-task-actions .task-complete-button::after {
-  content: none;
+.today-task-actions button:hover {
+  background: var(--success);
+  transform: scale(1.06);
 }
 
 .today-task-actions .task-delete-button {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  padding: 0;
-  border-radius: 50%;
-  color: #ffffff;
-  font-size: 1.35rem;
-  font-weight: 800;
   background: #b91c1c;
 }
 
-.today-task-actions .task-delete-button::after {
-  content: none !important;
-}
-
 .today-task-actions .task-delete-button:hover {
-  background: #fef2f2 !important;
-  color: var(--error) !important;
-  transform: none !important;
+  background: #fef2f2;
+  color: var(--error);
+  transform: none;
 }
 
 .category-filter-section {
   margin-bottom: 1.5rem;
   padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .category-filter-list {
@@ -551,7 +496,6 @@ select:focus {
 }
 
 .category-filter-card--all {
-  background: var(--secondary);
   color: var(--primary);
 }
 
@@ -577,9 +521,7 @@ select:focus {
   gap: 0.5rem;
 }
 
-.category-field label {
-  font-weight: 700;
-}
+.category-field label { font-weight: 700; }
 
 .category-field--color input {
   height: 42px;
@@ -592,61 +534,21 @@ select:focus {
   padding: 0.65rem 1rem;
   border: 0;
   border-radius: 0.5rem;
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--button-primary-background);
+  color: var(--button-primary-text);
   cursor: pointer;
   font: inherit;
   font-weight: 700;
 }
 
 .category-submit-button:hover {
-  background: var(--primary-hover);
-}
-
-.category-submit-button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-
-@media (max-width: 600px) {
-  .category-form {
-    grid-template-columns: 1fr;
-  }
-
-  .category-submit-button {
-    width: 100%;
-  }
-}
-
-.today-task {
-  display: flex;
-  gap: 1rem;
-  align-items: stretch;
-}
-
-.today-task > div:first-child {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.description {
-  max-height: 4.5rem; 
-  overflow-y: auto;
-  overflow-x: hidden;
-  overflow-wrap: anywhere;
-  overscroll-behavior: contain;
-  padding-right: 0.25rem;
-}
-
-.today-task-actions {
-  flex: 0 0 auto;
-  align-self: center;
+  background: var(--button-primary-hover);
 }
 
 .remember-me {
   display: flex;
   align-items: center;
-  justify-content:center;
+  justify-content: center;
   gap: 1rem;
   margin: 0.25rem 0 0.5rem;
   cursor: pointer;
@@ -699,17 +601,50 @@ select:focus {
   margin-top: 0.25rem;
 }
 
-.availability-days label {
-  margin: 0;
-}
+.availability-days label { margin: 0; }
 
-.availability-days input {
-  min-width: 0;
+.availability-days input { min-width: 0; }
+
+@media (max-width: 800px) {
+  .home-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
-  .availability-days {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+  .home-page {
+    width: min(100% - 1.25rem, 1100px);
+    padding-top: 0.5rem;
   }
+
+  .main-nav { display: none; }
+
+  .menu-button { display: block; }
+
+  .welcome-section,
+  .today-section,
+  .home-card,
+  .task-create-card { padding: 1.25rem; }
+
+  .form-grid,
+  .category-form,
+  .availability-days { grid-template-columns: 1fr; }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button,
+  .category-submit-button { width: 100%; }
+
+  .today-task-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .today-task {
+    min-height: 160px;
+    max-height: fit-content;
+    padding: 1rem;
+  }
+
+  .availability-days { gap: 0.4rem; }
 }

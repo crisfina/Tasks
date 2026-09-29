@@ -125,6 +125,10 @@ export class Home implements OnInit {
     });
   }
 
+  goToAccount(): void {
+    this.router.navigateByUrl('/cuenta');
+  }
+
   private loadCurrentUser(): void {
     this.authService.getCurrentUser().subscribe({
       next: (user) => this.isAdmin.set(user.role === 'admin'),

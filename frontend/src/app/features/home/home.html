@@ -7,7 +7,7 @@
       <button type="button" (click)="goToPersonalTasks()" i18n>
         Personales
       </button>
-      <button type="button" i18n>Mi cuenta</button>
+      <button type="button" (click)="goToAccount()" i18n>Mi cuenta</button>
       <button type="button" (click)="logout()" i18n>Cerrar sesión</button>
     </nav>
 
@@ -128,7 +128,7 @@
       <p class="eyebrow" i18n>Cuenta</p>
       <h2 i18n>Mi cuenta</h2>
       <p i18n>Consulta tus puntos, estadísticas y datos personales.</p>
-      <button class="card-link" type="button" i18n>Ver mi cuenta</button>
+      <button class="card-link" type="button" (click)="goToAccount()" i18n>Ver mi cuenta</button>
     </article>
 
     @if (isAdmin()) {

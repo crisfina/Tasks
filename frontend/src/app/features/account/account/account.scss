@@ -1,0 +1,27 @@
+:host { display: block; }
+
+.home-card form {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.home-card form button {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.home-card--danger {
+  border-color: #d9b2b2;
+}
+
+.danger-button {
+  border: 1px solid #a32d2d;
+  background: transparent;
+  color: #a32d2d;
+}
+
+.danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
