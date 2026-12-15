@@ -4,3 +4,27 @@
   gap: 1rem;
   margin-top: 1.5rem;
 }
+
+@media (hover: hover) {
+  // One overlay for the whole grid, including the gaps between cards.
+  .task-list::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    background: rgb(15 23 42 / 38%);
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .task-list:hover:has(> app-task-card)::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-list::before {
+    transition: none;
+  }
+}
