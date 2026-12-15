@@ -15,7 +15,7 @@
   border: 1px solid var(--border);
   border-radius: 0.85rem;
   background: var(--surface);
-  box-shadow: var(--shadow), 0 0 0 100vmax transparent;
+  box-shadow: var(--shadow);
   transition:
     transform 160ms ease,
     box-shadow 160ms ease;
@@ -33,9 +33,7 @@
   overscroll-behavior: contain;
   transform: scale(1.035);
   transform-origin: center var(--preview-origin);
-  box-shadow:
-    0 16px 42px rgb(0 0 0 / 24%),
-    0 0 0 100vmax rgb(15 23 42 / 38%);
+  box-shadow: 0 16px 42px rgb(0 0 0 / 24%);
 }
 
 .task-card--editable:focus-visible {
