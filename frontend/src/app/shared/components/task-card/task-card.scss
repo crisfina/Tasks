@@ -15,7 +15,7 @@
   border: 1px solid var(--border);
   border-radius: 0.85rem;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 0 0 100vmax transparent;
   transition:
     transform 160ms ease,
     box-shadow 160ms ease;
@@ -25,9 +25,17 @@
   cursor: pointer;
 }
 
-.task-card--editable:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 14px rgb(0 0 0 / 12%);
+.task-card--preview {
+  position: fixed;
+  z-index: 1000;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  transform: scale(1.035);
+  transform-origin: center var(--preview-origin);
+  box-shadow:
+    0 16px 42px rgb(0 0 0 / 24%),
+    0 0 0 100vmax rgb(15 23 42 / 38%);
 }
 
 .task-card--editable:focus-visible {
@@ -124,19 +132,18 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    max-height 400ms ease,
     margin 180ms ease,
     opacity 180ms ease;
 }
 
-.task-card--details-open .task-card__details {
-  max-height: 18rem;
+:is(.task-card--details-open, .task-card--preview) .task-card__details {
+  max-height: none;
   margin-top: 0;
   opacity: 1;
   pointer-events: auto;
 }
 
-.task-card--details-open .task-card__content .task-card__description {
+:is(.task-card--details-open, .task-card--preview) .task-card__content .task-card__description {
   overflow: visible;
   text-overflow: clip;
   white-space: normal;
@@ -187,20 +194,9 @@
   background: var(--secondary);
 }
 
-@media (hover: hover) {
-  .task-card--editable:hover .task-card__details,
-  .task-card:focus-within .task-card__details {
-    max-height: 18rem;
-    margin-top: 0;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .task-card--editable:hover .task-card__content .task-card__description,
-  .task-card:focus-within .task-card__content .task-card__description {
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
+@media (prefers-reduced-motion: reduce) {
+  .task-card, .task-card__details {
+    transition: none;
   }
 }
 
