@@ -32,7 +32,7 @@ export class TaskCard implements OnDestroy {
 
   preview(event: PointerEvent | FocusEvent): void {
     if (this.previewEvents || !window.matchMedia('(hover: hover)').matches) return;
-    if (event instanceof PointerEvent && (!this.isEditable || event.pointerType === 'touch')) return;
+    if (event instanceof PointerEvent && event.pointerType === 'touch') return;
 
     const card = this.host.querySelector<HTMLElement>('.task-card')!;
     const rect = card.getBoundingClientRect();
